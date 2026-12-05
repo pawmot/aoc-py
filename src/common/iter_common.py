@@ -12,3 +12,19 @@ def sliding_window[T](iterable: Iterable[T], n: int):
     
     return zip(*iterables)
 
+
+_NO_FILL = object()
+
+
+def tumbling_window[T](iterable: Iterable[T], n: int, fillvalue: T = _NO_FILL):
+    """Non-overlapping windows of size n.
+
+    If fillvalue is given, the last window is padded to length n with it;
+    otherwise the last window may be shorter.
+    """
+    if n < 1:
+        raise ValueError("n must be at least 1")
+    if fillvalue is _NO_FILL:
+        return itertools.batched(iterable, n)
+    it = iter(iterable)
+    return itertools.zip_longest(*[it] * n, fillvalue=fillvalue)
